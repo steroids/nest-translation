@@ -1,93 +1,151 @@
-# steroids-nest-translation
 
+# Boilerplate-Nest-12345
 
+## Развертывание нового приложения на основе boilerplate
 
-## Getting started
+### 1. Скопировать в отдельную папку всё содержимое, кроме папки .git
+### 2. Заменить временные строки
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Во всем проекте, включая этот файл, заменить (с учетом регистра):
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+1. Строку `Boilerplate-Nest-12345` на название проекта в человеко-читаемом виде
+2. Строку `boilerplatenest12345` на название проекта в gitlab - для путей в файловой системе, для ссылок и пр.
 
-## Add your files
+### 3. Добавить проект в новый репозиторий
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### 4. Удалить раздел "Развертывание нового приложения на основе boilerplate" из этого README.md
 
+## Установка и настройка
+
+### 1. Установка зависимостей
+
+```shell
+yarn
 ```
-cd existing_repo
-git remote add origin https://gitlab.kozhindev.com/steroids/steroids-nest-translation.git
-git branch -M master
-git push -uf origin master
+
+### 2. Настройка базы данных
+
+Пример создания пользователя и базы данных для проекта
+
+1. Создание пользователя и БД
+```shell
+su postgres -c "createuser -h postgres boilerplatenest12345_admin && createdb -h postgres boilerplatenest12345"
 ```
 
-## Integrate with your tools
+2. Установка пароля и выдача прав
+```shell
+psql -U postgres -h postgres -c "alter user \"boilerplatenest12345_admin\" with encrypted password '123'; grant all privileges on database \"boilerplatenest12345\" to \"boilerplatenest12345_admin\";"
+```
 
-- [ ] [Set up project integrations](https://gitlab.kozhindev.com/steroids/steroids-nest-translation/-/settings/integrations)
+### 3. Настройка окружения через файл с переменными окружения `.env`
 
-## Collaborate with your team
+1. Скопировать файл `.env.sample` в `.env`
+2. Исправить параметры по-умолчанию в файле `.env`
+3. Сгенерировать уникальные строки и установить их для `AUTH_JWT_ACCESS_SECRET_KEY` и `AUTH_JWT_REFRESH_SECRET_KEY`
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+### 4. Добавить допустимые для CORS домены
 
-## Test and Deploy
+В `src/main.ts` для конфигурации `IRestAppModuleConfig` в массив `cors.allowDomains` добавить домены, которые будут
+иметь возможность совершать cross-origin запросы. Обычно это нужно для разработки, и указываются там домены
+frontend, frontend-admin и других сервисов.
 
-Use the built-in continuous integration in GitLab.
+### 5. Запуск миграций БД
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+1. Создать миграции
+```shell
+yarn cli migrate:generate
+```
 
-***
+2. Применить миграции
+```shell
+yarn cli migrate
+```
 
-# Editing this README
+## Запуск приложения
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+### Режим разработки
 
-## Suggestions for a good README
+```shell
+yarn start:dev
+```
+или
+```shell
+yarn start:debug
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+### Режим production
 
-## Name
-Choose a self-explaining name for your project.
+1. Сборка
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```shell
+yarn build
+```
+2. Запуск
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+```shell
+yarn start:prod
+```
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Healthcheck
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Эндпоинт для проверки работоспособности: `GET /api/v1/health` (указан в Swagger'е)
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Метрики
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Приложение может отдавать [стандартные метрики NodeJS](https://github.com/siimon/prom-client?tab=readme-ov-file#default-metrics)
+в формате Prometheus. Метрики отдаются по адресу `GET /api/v1/metrics`.
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+В Grafana просматривать метрики можно на [NodeJS Application Dashboard](https://grafana.com/grafana/dashboards/11159-nodejs-application-dashboard/)
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Доступ к эндпоинту защищен токеном. Для того чтобы включить отдачу метрик, необходимо добавить переменную окружения
+`APP_METRICS_TOKEN` с уникальной сгенерированной строкой. В дальнейшем эту же строку нужно использовать при
+конфигурации Prometheus для получения метрик с приложения.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Пример конфигурации Prometheus для получения метрик, с учетом того, что Prometheus в Docker, NodeJS приложение
+работает на порту 9360 в хост системе, а ключ `APP_METRICS_TOKEN` равен `vXsNqGs3VvGQ5eA8fDfu`:
+```yaml
+  - job_name: 'nodejs-app'
+    metrics_path: '/api/v1/metrics'
+    authorization:
+        credentials: 'vXsNqGs3VvGQ5eA8fDfu'
+    static_configs:
+      - targets: ['host.docker.internal:9360']
+```
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## Выгрузка и запуск на сервере
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### Настройка выгрузки на dev 
 
-## License
-For open source projects, say how it is licensed.
+1. Настроить на сервере базу данных
+2. Создать папку проекта, в ней папку config
+3. В этой папке заполнить файл `.env` нужными значениями переменных
+4. Переименовать файл `.gitlab-ci.sample.yml` в `.gitlab-ci.yml`
+5. Файл `.gitlab-ci.yml` проверить на корректность, закомментировать перезапуск процесса PM2
+6. Запустить выгрузку
+7. Установить процесс в PM2 (см. пункт нижу)
+8. В файле `.gitlab-ci.yml` раскомментировать перезапуск процесса PM2
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+### Настройка выгрузки на prod
+
+1. Раскомментировать относящиеся к prod блоки в `.gitlab-ci.yml`
+2. Откорректировать их при необходимости
+
+### Установка на сервере в PM2
+
+#### Вариант 1 (предпочтительный)
+
+1. Скопировать `./ecosystem.config.sample.js` в файл `ecosystem.config.js` папку config на сервере
+2. Отредактировать при необходимости
+3. Запустить `pm2 start ecosystem.config.js` для добавления конфига проекта в PM2
+4. Запустить `pm2 save` для сохранения изменений в PM2
+
+В случае если `ecosystem.config.js` уже существует, нужно конфигурацию текущего приложения добавить в этот существующий файл, в массив `module.exports.apps`.
+
+#### Вариант 2
+
+1. Запустить команду для добавления конфига проекта в PM2
+```shell
+pm2 --name=boilerplatenest12345-nest-backend --cwd=/var/www/boilerplatenest12345 --log=/var/www/boilerplatenest12345/files/nest-backend-out.log start dist/main.js
+```
+
+2. Запустить `pm2 save` для сохранения изменений в PM2
