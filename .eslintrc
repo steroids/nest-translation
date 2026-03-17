@@ -1,0 +1,33 @@
+{
+    "extends": [
+        "@steroidsjs/eslint-config/backend"
+    ],
+    "rules": {
+        "quotes": ["error", "single"],
+        "import/prefer-default-export": "off",
+        "no-useless-constructor": "off",
+        "class-methods-use-this": "off",
+        "no-await-in-loop": "off",
+        "linebreak-style": "off",
+        "no-restricted-syntax": "off",
+        "no-dupe-class-members": "off",
+        "no-continue": "off",
+        "array-element-newline": ["warn", "consistent"],
+        "array-bracket-newline": ["warn", "consistent"],
+        "object-curly-newline": ["warn", {"multiline": true, "consistent": true}],
+        "object-property-newline": ["warn", {"allowAllPropertiesOnSameLine": true}],
+        "no-case-declarations": "off",
+        "no-path-concat": "warn",
+        "@typescript-eslint/no-empty-interface": "off",
+        "max-len": ["warn", {"code": 150, "comments": 1000}],
+        "no-return-await": "off",
+        "no-undef": "warn",
+        "@typescript-eslint/ban-ts-comment": "warn",
+        "prettier/prettier": "off",
+        "max-classes-per-file": "off"
+    },
+    "env": {
+        "node": true,
+        "jest": true
+    }
+}
