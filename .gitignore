@@ -39,3 +39,5 @@ lerna-debug.log*
 
 /files
 /tsconfig-debug.json
+
+/.claude

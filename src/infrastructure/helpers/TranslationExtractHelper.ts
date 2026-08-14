@@ -3,9 +3,9 @@ import * as path from 'path';
 import * as ts from 'typescript';
 import * as fg from 'fast-glob';
 import {isEqual as _isEqual} from 'lodash';
-import {ModuleHelper} from '@steroidsjs/nest/infrastructure/helpers/ModuleHelper';
-import {TranslationModule} from '../TranslationModule';
-import {ITranslationModuleConfig} from '../../domain/interfaces/ITranslationModuleConfig';
+import {ModuleHelper} from "@steroidsjs/nest/infrastructure/helpers/ModuleHelper";
+import {TranslationModule} from "../TranslationModule";
+import {ITranslationModuleConfig} from "../../domain/interfaces/ITranslationModuleConfig";
 
 export class TranslationExtractHelper {
     /**
